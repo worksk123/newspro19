@@ -18,12 +18,15 @@ export function Meta({ a, tz, showCategory = true }: { a: Card; tz: string; show
 const href = (a: { slug: string }) => `/news/${a.slug}`;
 
 export function StoryCard({ a, tz, h: H = "h3" }: { a: Card; tz: string; h?: "h2" | "h3" }) {
+  // A story without a picture becomes a type-only tile, so a row of cards keeps its shape.
+  if (!a.featured_image) return (
+    <article className="tint flex h-full flex-col p-4 sm:p-5"><Link href={href(a)} className="block flex-1"><H className="text-[1.08rem] sm:text-[1.35rem]"><span className="hl">{a.title}</span></H>{a.excerpt ? <p className="mt-3 line-clamp-4 text-muted max-sm:hidden">{a.excerpt}</p> : null}</Link><Meta a={a} tz={tz} /></article>
+  );
   return (
     <article>
       <Link href={href(a)} className="block">
         <Pic a={a} sizes="(min-width: 1024px) 310px, (min-width: 640px) 50vw, 100vw" />
-        <H className={`text-[1.1rem] ${a.featured_image ? "mt-3" : ""}`}><span className="hl">{a.title}</span></H>
-        {!a.featured_image && a.excerpt ? <p className="mt-2 line-clamp-4 text-muted">{a.excerpt}</p> : null}
+        <H className="mt-3 text-[1rem] sm:text-[1.14rem]"><span className="hl">{a.title}</span></H>
       </Link>
       <Meta a={a} tz={tz} />
     </article>
@@ -41,13 +44,13 @@ export function RowCard({ a, tz, H = "h3", big }: { a: Card; tz: string; H?: "h2
     </article>
   );
 }
-function Lead({ a, tz, first }: { a: Card; tz: string; first?: boolean }) {
-  const H = first ? "h2" : "h3";
+export function Lead({ a, tz, first }: { a: Card; tz: string; first?: boolean }) {
+  const H = first ? "h2" : "h3", tile = !first && !a.featured_image;
   return (
-    <article>
+    <article className={tile ? "tint flex h-full flex-col justify-end p-6 sm:p-9" : ""}>
       <Link href={href(a)} className="block">
         <Pic a={a} eager={first} sizes="(min-width: 1024px) 720px, 100vw" className="aspect-[16/10]" />
-        <H className={`mt-4 ${first ? "text-[1.65rem] !leading-[1.25] sm:text-[2.35rem] font-extrabold" : "text-[1.4rem] sm:text-[1.7rem]"}`}><span className="hl">{a.title}</span></H>
+        <H className={`mt-4 ${first ? "text-[1.8rem] !leading-[1.22] sm:text-[2.7rem] font-extrabold tracking-[-.01em]" : "text-[1.4rem] sm:text-[1.7rem]"}`}><span className="hl">{a.title}</span></H>
         {a.excerpt || a.subtitle ? <p className={`mt-2 text-muted ${first ? "text-[1.12rem]" : ""} line-clamp-3`}>{a.excerpt || a.subtitle}</p> : null}
       </Link>
       <Meta a={a} tz={tz} />
@@ -80,9 +83,21 @@ export function Ranked({ items, cols = "sm:grid-cols-2 lg:grid-cols-3" }: { item
 }
 export function SectionHead({ children, more, id }: { children: React.ReactNode; more?: { href: string; label: string } | null; id?: string }) {
   return (
-    <div className="mb-5 flex items-baseline justify-between gap-4 border-t-4 border-link pt-3">
-      <h2 id={id} className="text-[1.45rem] font-extrabold">{children}</h2>
+    <div className="rule mb-6 flex items-baseline justify-between gap-4">
+      <h2 id={id} className="text-[1.6rem] font-extrabold">{children}</h2>
       {more ? <Link href={more.href} className="shrink-0 font-semibold text-link hover:underline">{more.label}</Link> : null}
+    </div>
+  );
+}
+/** First screen: lead story, two pictured stories beside it, and the rest as headlines under the lead. */
+export function FrontPage({ items, tz }: { items: Card[]; tz: string }) {
+  const [top, ...rest] = items, side = rest.filter((a) => a.featured_image).slice(0, 2), below = rest.filter((a) => !side.includes(a));
+  return (
+    <div className="grid gap-x-8 gap-y-9 lg:grid-cols-9">
+      <div className={side.length ? "lg:col-span-6" : "lg:col-span-9"}><Lead a={top} tz={tz} first />
+        {below.length ? <div className={`mt-6 grid gap-x-8 border-t border-line ${below.length > 1 ? "sm:grid-cols-2" : ""}`}>{below.map((a) => <div key={a.id} className="border-line pt-4 max-sm:border-b max-sm:pb-4 max-sm:last:border-0"><h3 className="text-[1.12rem]"><Link href={href(a)} className="hl">{a.title}</Link></h3><Meta a={a} tz={tz} /></div>)}</div> : null}
+      </div>
+      {side.length ? <div className="grid content-start gap-x-4 gap-y-8 max-lg:grid-cols-2 sm:gap-x-8 lg:col-span-3">{side.map((a) => <StoryCard key={a.id} a={a} tz={tz} />)}</div> : null}
     </div>
   );
 }
@@ -104,7 +119,7 @@ export function SectionBody({ s, tz, first }: { s: HomeSection; tz: string; firs
       {s.articles.length > 2 ? <div className="grid gap-x-8 md:col-span-2 md:grid-cols-2">{items.slice(2).map((a) => <div key={a.id} className="border-t border-line py-3"><h3 className="text-[1.05rem]"><Link href={href(a)} className="hl">{a.title}</Link></h3><Meta a={a} tz={tz} /></div>)}</div> : null}
     </div>
   );
-  return <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">{s.articles.map((a) => <StoryCard key={a.id} a={a} tz={tz} />)}</div>;
+  return <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-9 lg:grid-cols-4">{s.articles.map((a) => <StoryCard key={a.id} a={a} tz={tz} />)}</div>;
 }
 export function Pager({ page, pages, make }: { page: number; pages: number; make: (n: number) => string }) {
   if (pages < 2) return null;

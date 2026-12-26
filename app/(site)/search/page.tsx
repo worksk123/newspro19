@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <label className="grid gap-1 text-[.92rem]">Sort by<select name="sort" defaultValue={sort} className="field">{sorts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
         <button className="btn btn-primary">Apply</button>
       </form>
-      {r ? <><p role="status" className="mb-5 text-muted">{num(r.total)} {r.total === 1 ? "result" : "results"}{q ? ` for “${q}”` : ""}</p><Listing {...r} page={page} size={12} tz={site.settings.general.timezone} path={path} empty="Nothing matched. Try fewer words, or choose All sections and Any time." /></> : <p className="text-muted">Type a word, a topic or a tag to find stories.</p>}
+      {r ? <><p role="status" className="mb-5 text-muted">{num(r.total)} {r.total === 1 ? "result" : "results"}{q ? ` for “${q}”` : ""}</p><Listing {...r} page={page} size={12} tz={site.settings.general.timezone} path={path} lead={false} empty="Nothing matched. Try fewer words, or choose All sections and Any time." /></> : <p className="text-muted">Type a word, a topic or a tag to find stories.</p>}
     </div>
   );
 }

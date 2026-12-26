@@ -38,11 +38,24 @@
   .btn-sm { min-height: 2.1rem; padding: .2rem .7rem; font-size: .9rem; }
   .scroll-x { overflow-x: auto; scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
 
+  /* The marigold square after the name returns as the tab on every section rule. */
+  .brand::after { content: ""; display: inline-block; width: .2em; height: .2em; margin-left: .07em; background: var(--accent); }
+  .rule { position: relative; border-top: 1px solid var(--ink); padding-top: 1rem; } .rule::before { content: ""; position: absolute; left: 0; top: -1px; width: 3.5rem; height: 6px; background: var(--accent); }
+  .band { background: var(--secondary); --ink: var(--on-secondary); --link: var(--on-secondary); --muted: color-mix(in oklab, var(--on-secondary) 72%, var(--secondary)); --line: color-mix(in oklab, var(--on-secondary) 22%, var(--secondary)); --surface: color-mix(in oklab, var(--on-secondary) 9%, var(--secondary)); color: var(--ink); }
+  .tint { background: var(--surface); }
+  .navlink { display: block; padding-block: .7rem; font-weight: 600; box-shadow: inset 0 0 0 transparent; transition: box-shadow .15s; } .navlink:hover, .navlink[aria-current] { box-shadow: inset 0 -4px 0 var(--accent); }
+
+  /* Reading progress, driven by scrolling alone. */
+  .progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 4px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  @supports (animation-timeline: scroll()) { .progress { animation: read linear both; animation-timeline: scroll(root); } }
+  @keyframes read { to { transform: scaleX(1); } }
+  .story .prose > p:first-child { font-size: 1.34rem; line-height: 1.65; }
+
   /* Latest list: times sit on a vertical line, like a news wire. */
   .wire li { position: relative; padding: 0 0 1.05rem 1.35rem; }
   .wire li::before { content: ""; position: absolute; left: 4px; top: .7rem; bottom: -.7rem; width: 1px; background: var(--line); }
   .wire li:last-child::before { display: none; }
-  .wire li::after { content: ""; position: absolute; left: 0; top: .5rem; width: 9px; height: 9px; background: var(--bg); border: 2px solid var(--link); border-radius: 50%; }
+  .wire li::after { content: ""; position: absolute; left: 0; top: .5rem; width: 9px; height: 9px; background: var(--bg); border: 2px solid var(--link); }
   .wire li:first-child::after { background: var(--accent); border-color: var(--accent); }
 
   .ticker-item { animation: tick .35s ease; }

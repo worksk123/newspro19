@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Site } from "@/lib/types";
-import { AccountLink, HeaderTools, NewsletterForm, ThemeToggle, Ticker } from "./client";
+import { AccountLink, HeaderTools, NavLink, NewsletterForm, ThemeToggle, Ticker } from "./client";
 import { safeUrl } from "@/lib/format";
 import { supabaseEnv } from "@/lib/supabase";
 
-function Brand({ site, onDark, size = "text-[1.7rem] sm:text-[2.2rem]" }: { site: Site; onDark?: boolean; size?: string }) {
+function Brand({ site, onDark, size = "text-[1.75rem] lg:text-[2.9rem]" }: { site: Site; onDark?: boolean; size?: string }) {
   const g = site.settings.general, src = onDark ? site.settings.footer.logo || g.logoDark || g.logo : g.logo;
-  if (!src) return <span className={`font-head font-extrabold leading-none tracking-[-.02em] ${size} ${onDark ? "" : "text-link"}`}>{g.name}</span>;
+  if (!src) return <span className={`brand font-head font-extrabold leading-none tracking-[-.02em] ${size} ${onDark ? "" : "text-link dark:text-ink"}`}>{g.name}</span>;
   return <><img src={src} alt={g.name} className={`max-h-12 w-auto ${!onDark && g.logoDark ? "dark:hidden" : ""}`} />{!onDark && g.logoDark ? <img src={g.logoDark} alt="" className="hidden max-h-12 w-auto dark:block" /> : null}</>;
 }
 const socialNames: Record<string, string> = { facebook: "Facebook", x: "X", instagram: "Instagram", youtube: "YouTube", telegram: "Telegram", whatsapp: "WhatsApp", linkedin: "LinkedIn" };
@@ -17,7 +17,7 @@ export function Header({ site }: { site: Site }) {
   const today = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: g.timezone }).format(new Date());
   const more = tops.filter((c) => !nav.some((n) => n.href === `/category/${c.slug}`)); // the menu above already lists the others
   const compact = h.layout === "compact", centered = h.layout === "centered";
-  const menu = <ul className="flex items-center gap-x-6 whitespace-nowrap">{nav.map((n) => <li key={n.id}><Link href={n.href} className="block border-b-3 border-transparent py-2.5 font-semibold hover:border-accent">{n.label}</Link></li>)}</ul>;
+  const menu = <ul className="flex items-center gap-x-6 whitespace-nowrap">{nav.map((n) => <li key={n.id}><NavLink href={n.href}>{n.label}</NavLink></li>)}</ul>;
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:p-3 focus:text-on-accent">Skip to the news</a>
@@ -27,17 +27,17 @@ export function Header({ site }: { site: Site }) {
           <div className="flex items-center gap-5">{socials(site).slice(0, 5).map((s) => <a key={s.name} href={s.href} target="_blank" rel="noopener" className="hover:underline">{s.name}</a>)}<AccountLink className="font-semibold hover:underline" />{theme.allowToggle ? <ThemeToggle className="-mr-2" /> : null}</div>
         </div></div>
       ) : null}
-      <header className={`z-40 bg-bg ${h.sticky ? "sticky top-0" : "relative"}`}>
-        <div className="relative border-b border-line"><div className={`wrap flex items-center gap-4 ${compact ? "py-2" : "py-3 lg:py-5"}`}>
+      <header className={`z-40 bg-bg ${h.sticky ? `sticky top-0 ${compact || !nav.length ? "" : "lg:top-[-6.5rem]"}` : "relative"}`}>
+        <div className="relative border-b border-line"><div className={`wrap flex items-center gap-4 ${compact ? "py-2" : "py-3 lg:h-[6.5rem] lg:py-0"}`}>
           {centered ? <span className="flex-1 text-muted max-lg:hidden">{g.tagline}</span> : null}
           <Link href="/" aria-label={`${g.name}, home`} className="flex items-center"><Brand site={site} size={compact ? "text-[1.6rem]" : undefined} /></Link>
-          {!centered && !compact && g.tagline ? <span className="self-end pb-0.5 text-muted max-lg:hidden">{g.tagline}</span> : null}
+          {!centered && !compact && g.tagline ? <span className="border-l border-line pl-4 text-[1.05rem] text-muted max-lg:hidden">{g.tagline}</span> : null}
           {compact ? <nav aria-label="Main" className="scroll-x min-w-0 flex-1 pl-6 max-lg:hidden">{menu}</nav> : null}
           <div className="ml-auto flex flex-none items-center justify-end lg:data-[c=true]:flex-1" data-c={centered}><HeaderTools nav={nav} categories={site.categories} name={g.name} /></div>
         </div></div>
         {!compact && nav.length ? <nav aria-label="Main" className="bg-primary text-on-primary max-lg:hidden"><div className={`wrap scroll-x flex ${centered ? "justify-center" : ""}`}>{menu}</div></nav> : null}
       </header>
-      {h.showCategoryBar && more.length ? <nav aria-label="More sections" className="border-b border-line"><ul className="wrap scroll-x flex gap-x-5 whitespace-nowrap text-[.93rem]">{more.map((c) => <li key={c.id}><Link href={`/category/${c.slug}`} className="block py-2 text-muted hover:text-link">{c.name}</Link></li>)}</ul></nav> : null}
+      {h.showCategoryBar && tops.length ? <nav aria-label="More sections" className={`${more.length ? "" : "lg:hidden"} border-b border-line`}><ul className="wrap scroll-x flex gap-x-5 whitespace-nowrap text-[.93rem]">{tops.filter((c) => !more.includes(c)).map((c) => <li key={c.id} className="lg:hidden"><Link href={`/category/${c.slug}`} className="block py-2 text-muted hover:text-link">{c.name}</Link></li>)}{more.map((c) => <li key={c.id}><Link href={`/category/${c.slug}`} className="block py-2 text-muted hover:text-link">{c.name}</Link></li>)}</ul></nav> : null}
       {h.showBreaking && site.breaking.length ? <Ticker items={site.breaking} label={h.breakingLabel || "Breaking"} /> : null}
     </>
   );

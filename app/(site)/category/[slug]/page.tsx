@@ -21,8 +21,8 @@ export default async function Page({ params, searchParams }: P) {
   return (
     <div className="wrap pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={json({ "@context": "https://schema.org", ...crumbs(base, [["Home", "/"], ...(parent ? [[parent.name, `/category/${parent.slug}`] as [string, string]] : []), [c.name, `/category/${c.slug}`]]) })} />
-      <header className="mb-8 flex items-end justify-between gap-8 border-b-4 border-link pb-6">
-        <div>{parent ? <Link href={`/category/${parent.slug}`} className="font-semibold text-link hover:underline">{parent.name}</Link> : null}<h1 className="text-[2.4rem] font-extrabold sm:text-[3rem]">{c.name}</h1>{c.description ? <p className="mt-1 max-w-2xl text-[1.12rem] text-muted">{c.description}</p> : null}</div>
+      <header className="mb-9 flex items-end justify-between gap-8 border-b border-ink pb-7">
+        <div>{parent ? <Link href={`/category/${parent.slug}`} className="font-semibold text-link hover:underline">{parent.name}</Link> : null}<h1 className="text-[2.8rem] font-extrabold !leading-[1.15] tracking-[-.015em] sm:text-[4.2rem]">{c.name}</h1>{c.description ? <p className="mt-1 mt-2 max-w-2xl text-[1.2rem] text-muted">{c.description}</p> : null}</div>
         {c.image_url ? <img src={c.image_url} alt="" className="h-28 w-48 object-cover max-sm:hidden" /> : null}
       </header>
       {subs.length ? <nav aria-label="Subsections" className="scroll-x -mt-3 mb-7 flex gap-2">{subs.map((x) => <Link key={x.id} href={`/category/${x.slug}`} aria-current={x.id === c.id ? "page" : undefined} className={`btn btn-sm ${x.id === c.id ? "btn-primary" : "btn-line"}`}>{x.name}</Link>)}</nav> : null}

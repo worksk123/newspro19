@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Bookmark, Check, Link2, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Bookmark, Check, Link2, Menu, Moon, Search, Share2, Sun, X } from "lucide-react";
 import type { Category, NavItem } from "@/lib/types";
 import { readerState, toggleBookmark } from "@/app/actions/reader";
 
@@ -13,6 +13,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       try { localStorage.setItem("theme", t); } catch {}
     }}><Moon size={19} className="dark:hidden" /><Sun size={19} className="hidden dark:block" /></button>
   );
+}
+export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  let path = usePathname(); try { path = decodeURIComponent(path); } catch {}
+  return <Link href={href} aria-current={path === href ? "page" : undefined} className="navlink">{children}</Link>;
 }
 const cookie = (n: string) => typeof document === "undefined" ? "" : decodeURIComponent(document.cookie.split("; ").find((c) => c.startsWith(n + "="))?.split("=")[1] ?? "");
 export function AccountLink({ className = "" }: { className?: string }) {
@@ -110,15 +114,17 @@ export function ViewBeacon({ id, url, apiKey }: { id: string; url: string; apiKe
   return null;
 }
 export function ArticleTools({ id, title, url }: { id: string; title: string; url: string }) {
-  const [saved, setSaved] = useState<boolean | null>(null), [copied, setCopied] = useState(false), [busy, start] = useTransition(), router = useRouter();
+  const [saved, setSaved] = useState<boolean | null>(null), [more, setMore] = useState(false), box = useRef<HTMLDivElement>(null), [copied, setCopied] = useState(false), [busy, start] = useTransition(), router = useRouter();
   useEffect(() => { if (cookie("np_name")) readerState(id).then((r) => setSaved(r.saved)).catch(() => {}); }, [id]);
+  useEffect(() => { if (!more) return; const f = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setMore(false); }; addEventListener("mousedown", f); addEventListener("keydown", f); return () => { removeEventListener("mousedown", f); removeEventListener("keydown", f); }; }, [more]);
   const t = encodeURIComponent(title), u = encodeURIComponent(url);
   const links = [["WhatsApp", `https://wa.me/?text=${t}%20${u}`], ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`], ["X", `https://twitter.com/intent/tweet?text=${t}&url=${u}`], ["Telegram", `https://t.me/share/url?url=${u}&text=${t}`], ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ["Email", `mailto:?subject=${t}&body=${u}`]];
   return (
     <div className="no-print flex flex-wrap items-center gap-2">
       <button type="button" disabled={busy} aria-pressed={!!saved} className="btn btn-line btn-sm" onClick={() => start(async () => { const r = await toggleBookmark(id, !saved); if (r.ok) setSaved(!saved); else router.push(`/login?next=${encodeURIComponent(location.pathname)}`); })}><Bookmark size={17} fill={saved ? "currentColor" : "none"} />{saved ? "Saved" : "Save"}</button>
-      <span className="ml-1 text-[.92rem] text-muted">Share</span>
-      {links.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">{n}</a>)}
+      <a href={links[0][1]} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">WhatsApp</a>
+      <div ref={box} className="relative"><button type="button" aria-expanded={more} className="btn btn-line btn-sm" onClick={() => setMore(!more)}><Share2 size={17} />Share</button>
+        {more ? <ul className="absolute left-0 top-full z-30 mt-1 w-44 border border-line bg-raised py-1 shadow-lg lg:left-auto lg:right-0">{links.slice(1).map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noopener noreferrer" onClick={() => setMore(false)} className="block px-4 py-2 hover:bg-surface">{n}</a></li>)}</ul> : null}</div>
       <button type="button" className="btn btn-line btn-sm" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { prompt("Copy this link", url); } }}>{copied ? <Check size={17} /> : <Link2 size={17} />}{copied ? "Copied" : "Copy link"}</button>
     </div>
   );
