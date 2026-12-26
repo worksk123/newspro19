@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-:root { --ink: #14211E; --muted: #566460; --line: #D9E0DE; --surface: #F1F5F4; --raised: #FFFFFF; --danger: #B3261E; color-scheme: light; }
-[data-theme=dark] { --ink: #E9EFED; --muted: #9DABA7; --line: #2B3734; --surface: #18221F; --raised: #1C2724; --danger: #FF8A80; color-scheme: dark; }
+:root { --ink: #14161A; --muted: #5A5F68; --line: #DCDEE2; --surface: #F3F4F6; --raised: #FFFFFF; --danger: #B3261E; color-scheme: light; }
+[data-theme=dark] { --ink: #ECEDEF; --muted: #A4A9B1; --line: #30343B; --surface: #1C1F24; --raised: #21252B; --danger: #FF8A80; color-scheme: dark; }
 
 @theme inline {
   --color-primary: var(--primary); --color-link: var(--link); --color-on-primary: var(--on-primary);
@@ -38,12 +38,16 @@
   .btn-sm { min-height: 2.1rem; padding: .2rem .7rem; font-size: .9rem; }
   .scroll-x { overflow-x: auto; scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
 
-  /* The marigold square after the name returns as the tab on every section rule. */
+  /* The accent square after the name returns as the tab on every section rule. */
   .brand::after { content: ""; display: inline-block; width: .2em; height: .2em; margin-left: .07em; background: var(--accent); }
   .rule { position: relative; border-top: 1px solid var(--ink); padding-top: 1rem; } .rule::before { content: ""; position: absolute; left: 0; top: -1px; width: 3.5rem; height: 6px; background: var(--accent); }
   .band { background: var(--secondary); --ink: var(--on-secondary); --link: var(--on-secondary); --muted: color-mix(in oklab, var(--on-secondary) 72%, var(--secondary)); --line: color-mix(in oklab, var(--on-secondary) 22%, var(--secondary)); --surface: color-mix(in oklab, var(--on-secondary) 9%, var(--secondary)); color: var(--ink); }
   .tint { background: var(--surface); }
-  .navlink { display: block; padding-block: .7rem; font-weight: 600; box-shadow: inset 0 0 0 transparent; transition: box-shadow .15s; } .navlink:hover, .navlink[aria-current] { box-shadow: inset 0 -4px 0 var(--accent); }
+  .navlink { display: block; padding-block: .7rem; font-weight: 600; box-shadow: inset 0 0 0 transparent; transition: box-shadow .15s; } .navlink:hover, .navlink[aria-current] { box-shadow: inset 0 -4px 0 currentColor; } .navlink:focus-visible { outline-color: currentColor; outline-offset: -3px; }
+
+  /* The newsroom uses the dark brand colour for its controls, so red keeps meaning "live", "breaking" or "careful". */
+  .desk { --primary: var(--secondary); --on-primary: var(--on-secondary); --link: var(--secondary); }
+  [data-theme=dark] .desk { --primary: color-mix(in oklab, var(--secondary) 68%, white); --on-primary: #FFFFFF; --link: var(--ink); }
 
   /* Reading progress, driven by scrolling alone. */
   .progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 4px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }

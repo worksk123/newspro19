@@ -141,7 +141,7 @@ export function NewsletterForm({ url, apiKey }: { url: string; apiKey: string })
       } catch { setMsg({ ok: false, t: "Could not reach the server. Check your connection and try again." }); }
       setBusy(false);
     }}>
-      <div className="flex gap-2"><input name="email" type="email" required aria-label="Email address" placeholder="you@example.com" className="field min-w-0 flex-1" /><button disabled={busy} className="btn bg-accent text-on-accent">Subscribe</button></div>
+      <div className="flex gap-2"><input name="email" type="email" required aria-label="Email address" placeholder="you@example.com" className="field min-w-0 flex-1" /><button disabled={busy} className="btn bg-white text-[#15171C]">Subscribe</button></div>
       <p role="status" className="mt-2 min-h-6 text-[.95rem]">{msg?.t}</p>
     </form>
   );

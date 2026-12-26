@@ -7,7 +7,7 @@ export const defaults: Settings = {
   general: { name: "NewsPro19", tagline: "", description: "", logo: "", logoDark: "", favicon: "", email: "", timezone: "Asia/Kolkata", language: "en", social: {} },
   header: { layout: "standard", showBreaking: true, showUtilityBar: true, showCategoryBar: true, sticky: true, breakingLabel: "Breaking" },
   footer: { logo: "", description: "", copyright: "© {year} {name}", showNavigation: true, showSocial: true, showNewsletter: false },
-  theme: { primary: "#0B4A3F", secondary: "#14312B", accent: "#F2A900", background: "#FFFFFF", fonts: "martel-mukta", layout: "wide", defaultMode: "light", allowToggle: true },
+  theme: { primary: "#C1121F", secondary: "#15171C", accent: "#C1121F", background: "#FFFFFF", fonts: "martel-mukta", layout: "wide", defaultMode: "light", allowToggle: true },
   seo: { siteUrl: "", titleSuffix: "", defaultDescription: "", ogImage: "", twitterHandle: "", indexing: true, googleVerification: "" },
 };
 

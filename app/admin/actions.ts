@@ -57,7 +57,7 @@ export async function reorder(table: "categories" | "navigation_items" | "homepa
 }
 
 // Settings -------------------------------------------------------------------------
-const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Colours look like #0B4A3F."), img = z.string().max(600).refine((v) => !v || /^(https?:\/\/|\/)[^\s"<>\\]+$/.test(v), "Choose an image from the library.");
+const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Colours look like #C1121F."), img = z.string().max(600).refine((v) => !v || /^(https?:\/\/|\/)[^\s"<>\\]+$/.test(v), "Choose an image from the library.");
 const settings = {
   general: z.object({ name: txt(60).min(1, "Enter the website name."), tagline: txt(120), description: txt(400), logo: img, logoDark: img, favicon: img, email: z.union([z.literal(""), z.string().trim().email("Enter a valid email address.")]), timezone: z.string().refine((v) => { try { new Intl.DateTimeFormat("en", { timeZone: v }); return true; } catch { return false; } }, "Choose a time zone such as Asia/Kolkata."), language: z.enum(["en", "hi"]), social: z.record(z.string().max(20), link) }),
   header: z.object({ layout: z.enum(["standard", "centered", "compact"]), showBreaking: z.boolean(), showUtilityBar: z.boolean(), showCategoryBar: z.boolean(), sticky: z.boolean(), breakingLabel: txt(20) }),

@@ -6,7 +6,7 @@ import { supabaseEnv } from "@/lib/supabase";
 
 function Brand({ site, onDark, size = "text-[1.75rem] lg:text-[2.9rem]" }: { site: Site; onDark?: boolean; size?: string }) {
   const g = site.settings.general, src = onDark ? site.settings.footer.logo || g.logoDark || g.logo : g.logo;
-  if (!src) return <span className={`brand font-head font-extrabold leading-none tracking-[-.02em] ${size} ${onDark ? "" : "text-link dark:text-ink"}`}>{g.name}</span>;
+  if (!src) return <span className={`brand font-head font-extrabold leading-none tracking-[-.02em] ${size} ${onDark ? "" : "text-ink"}`}>{g.name}</span>;
   return <><img src={src} alt={g.name} className={`max-h-12 w-auto ${!onDark && g.logoDark ? "dark:hidden" : ""}`} />{!onDark && g.logoDark ? <img src={g.logoDark} alt="" className="hidden max-h-12 w-auto dark:block" /> : null}</>;
 }
 const socialNames: Record<string, string> = { facebook: "Facebook", x: "X", instagram: "Instagram", youtube: "YouTube", telegram: "Telegram", whatsapp: "WhatsApp", linkedin: "LinkedIn" };

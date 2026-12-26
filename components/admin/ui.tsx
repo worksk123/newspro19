@@ -69,7 +69,7 @@ export function Shell({ me, siteName, notices, unread, children }: { me: { name:
   const all = menu.flatMap((g) => g.items.map((i) => i[1])), active = all.filter((h) => path === h || path.startsWith(h + "/")).sort((a, b) => b.length - a.length)[0];
   return (
     <Toasts.Provider value={toast}>
-      <div className="min-h-dvh bg-surface text-[.95rem]">
+      <div className="desk min-h-dvh bg-surface text-[.95rem]">
         {open ? <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={() => setOpen(false)} /> : null}
         <aside className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-secondary text-on-secondary transition-transform max-lg:data-[open=false]:-translate-x-full max-lg:data-[open=false]:invisible ${slim ? "lg:w-[4.25rem]" : ""}`} data-open={open}>
           <div className="flex h-16 shrink-0 items-center justify-between px-4"><Link href="/admin" className={`truncate font-head text-[1.25rem] font-extrabold ${slim ? "lg:hidden" : ""}`}>{siteName}</Link><button aria-label="Close menu" className="grid size-10 place-items-center lg:hidden" onClick={() => setOpen(false)}><X /></button>
@@ -92,7 +92,7 @@ export function Shell({ me, siteName, notices, unread, children }: { me: { name:
           </div>
           <main id="main" className="mx-auto max-w-[88rem] p-4 pb-24 sm:p-6">{children}</main>
         </div>
-        <div aria-live="polite" className="fixed bottom-4 right-4 z-[60] grid w-[min(25rem,calc(100vw-2rem))] gap-2">{toasts.map((t) => <div key={t.id} role={t.bad ? "alert" : "status"} className={`rounded border-l-4 bg-raised p-4 shadow-xl ${t.bad ? "border-danger" : "border-accent"}`}>{t.m}</div>)}</div>
+        <div aria-live="polite" className="fixed bottom-4 right-4 z-[60] grid w-[min(25rem,calc(100vw-2rem))] gap-2">{toasts.map((t) => <div key={t.id} role={t.bad ? "alert" : "status"} className={`rounded border-l-4 bg-raised p-4 shadow-xl ${t.bad ? "border-danger" : "border-[#1B7F4B]"}`}>{t.m}</div>)}</div>
       </div>
     </Toasts.Provider>
   );

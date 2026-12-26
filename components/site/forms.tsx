@@ -7,7 +7,7 @@ import { clearHistory, toggleBookmark } from "@/app/actions/reader";
 import { upload } from "@/lib/upload";
 
 export function Note({ s }: { s: FormState }) {
-  return <div role="status" aria-live="polite">{s?.error ? <p className="border-l-4 border-danger bg-surface p-3 text-danger">{s.error}</p> : s?.done ? <p className="border-l-4 border-link bg-surface p-3">{s.done}</p> : null}</div>;
+  return <div role="status" aria-live="polite">{s?.error ? <p className="border-l-4 border-danger bg-surface p-3 text-danger">{s.error}</p> : s?.done ? <p className="border-l-4 border-[#1B7F4B] bg-surface p-3">{s.done}</p> : null}</div>;
 }
 export const Field = ({ label, hint, ...p }: { label: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) => <label className="grid gap-1.5 font-semibold">{label}<input {...p} className="field font-normal" />{hint ? <span className="text-[.92rem] font-normal text-muted">{hint}</span> : null}</label>;
 
