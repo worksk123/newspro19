@@ -1,0 +1,59 @@
+{
+  "name": "newspro19",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "@tiptap/extension-placeholder": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@vinext/cloudflare": "1.5.1",
+    "lucide-react": "1.96.0",
+    "mammoth": "1.13.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "vinext": "1.4.9",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.4",
+    "@fontsource/martel": "6.0.0",
+    "@fontsource/mukta": "6.0.0",
+    "@fontsource/newsreader": "6.0.0",
+    "@fontsource/poppins": "6.0.0",
+    "@fontsource/public-sans": "6.0.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "pg": "8.23.1",
+    "playwright": "1.66.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "prebuild": "node scripts/fonts.mjs",
+    "build": "vite build",
+    "start": "wrangler dev --config dist/server/wrangler.json",
+    "deploy": "npm run build && wrangler deploy --config dist/server/wrangler.json",
+    "typecheck": "tsc --noEmit",
+    "test:backend": "tests/local/start.sh && node tests/local/server.mjs",
+    "test:rls": "node tests/rls.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "description": "News publishing platform: public website and newsroom CMS",
+  "engines": {
+    "node": ">=22"
+  }
+}

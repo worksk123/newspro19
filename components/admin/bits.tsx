@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { fmtDate } from "@/lib/format";
+export const Panel = ({ title, children, action, className = "" }: { title?: string; children: React.ReactNode; action?: React.ReactNode; className?: string }) => <section className={`rounded-md border border-line bg-raised p-5 ${className}`}>{title ? <div className="mb-4 flex items-baseline justify-between gap-3"><h2 className="font-body text-[1.08rem] font-bold">{title}</h2>{action}</div> : null}{children}</section>;
+const st: Record<string, [string, string]> = { published: ["Published", "bg-primary text-on-primary"], scheduled: ["Scheduled", "bg-accent text-on-accent"], review: ["In review", "border border-link text-link"], draft: ["Draft", "bg-surface border border-line"], trash: ["Trash", "border border-danger text-danger"], active: ["Active", "bg-primary text-on-primary"], blocked: ["Blocked", "border border-danger text-danger"] };
+export const Badge = ({ s }: { s: string }) => <span className={`inline-block whitespace-nowrap rounded px-2 py-0.5 text-[.85rem] font-semibold ${st[s]?.[1] ?? "border border-line"}`}>{st[s]?.[0] ?? s}</span>;
+export const roleName: Record<string, string> = { super_admin: "Super Admin", editor: "Editor", author: "Author" };
+export function Pages({ page, total, size, make }: { page: number; total: number; size: number; make: (n: number) => string }) {
+  const pages = Math.max(1, Math.ceil(total / size));
+  return <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-muted"><span>{total ? `${(page - 1) * size + 1} to ${Math.min(page * size, total)} of ${total}` : "0 results"}</span>{pages > 1 ? <span className="flex items-center gap-2">{page > 1 ? <Link href={make(page - 1)} className="btn btn-line btn-sm">Previous</Link> : null}<span>Page {page} of {pages}</span>{page < pages ? <Link href={make(page + 1)} className="btn btn-line btn-sm">Next</Link> : null}</span> : null}</div>;
+}
+export const when = (d: string | null, tz: string) => (d ? fmtDate(d, tz, true) : "Not set");
+export const T = ({ head, children }: { head: React.ReactNode[]; children: React.ReactNode }) => <div className="overflow-x-auto"><table className="w-full border-collapse text-left"><thead><tr>{head.map((h, i) => <th key={i} className="whitespace-nowrap border-b border-line px-3 py-2.5 text-[.9rem] font-semibold text-muted">{h}</th>)}</tr></thead><tbody className="[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-3 [&_tr:last-child_td]:border-0">{children}</tbody></table></div>;

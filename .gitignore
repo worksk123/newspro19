@@ -1,0 +1,12 @@
+node_modules
+.env*
+.next
+next-env.d.ts
+/dist/
+.vinext/
+.wrangler/
+!.env.example
+.dev.vars
+/public/fonts/
+*.tsbuildinfo
+/test-results/
